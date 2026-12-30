@@ -3,7 +3,7 @@
  * Database connection (PDO).
  *
  * Defaults to SQLite so the project runs with zero setup (no MySQL server).
- * To use MySQL instead — exactly as the course brief expects — set the three
+ * To use MySQL instead, set the three
  * environment variables below (or edit the DSN) and the rest of the code is
  * unchanged, because everything uses PDO + prepared statements.
  *

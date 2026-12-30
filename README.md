@@ -1,10 +1,8 @@
-# Web Development (PHP & MySQL) — e-commerce final project
+# PHP shop
 
-The course's final project is a full multi-vendor e-commerce platform (storefront
-+ admin + vendor panels, dozens of pages). That's a term-long build, so this repo
-gives you a **working, tested core** you can run today and grow into the full
-thing: database layer, secure auth, products, cart, coupons, orders, a REST API,
-and a minimal storefront + admin page.
+The working core of an online shop in plain PHP: accounts, products, a cart,
+coupons, orders, a REST API, and a simple storefront and admin page. 21 checks
+cover the parts that must not go wrong, such as prices, stock and logins.
 
 It runs on **SQLite with zero setup** (no MySQL server needed) and switches to
 MySQL with one environment variable — every query uses PDO + prepared
@@ -37,7 +35,7 @@ php tests/run_tests.php          # 21 checks, uses an in-memory DB
 ## What's in here
 
 ```
-web-development-php-mysql/
+php-shop/
 ├── lib/
 │   ├── db.php          # PDO connection (SQLite default, MySQL via env vars)
 │   ├── auth.php        # register/login — password_hash + password_verify
@@ -52,7 +50,7 @@ web-development-php-mysql/
 └── tests/run_tests.php # headless test runner
 ```
 
-## The security ideas the brief asks for (and where they live)
+## Security, and where each part lives
 
 - **Hashed passwords** — `auth.php` uses `password_hash()` / `password_verify()`.
   The test proves the stored value is never the plaintext.
@@ -68,11 +66,9 @@ web-development-php-mysql/
   database*, never from values sent by the client, so a tampered request can't
   change the price.
 
-## From this core to the full platform
+## What a full shop would still need
 
-The brief's remaining pieces build on these same patterns:
-
-| Brief feature | Build on |
+| Feature | Build on |
 |---|---|
 | Product detail + variations | add a `product_variations` table, join in `get_product` |
 | Vendor panel | filter `products`/`orders` by `vendor_id` (already a column) |
@@ -81,5 +77,9 @@ The brief's remaining pieces build on these same patterns:
 | Reports / CSV export | `SELECT ... GROUP BY` + `fputcsv()` |
 | Stripe/Razorpay sandbox | call the gateway's **test mode** before `place_order()` |
 
-Nothing here is submitted anywhere, and the sample data is made up (no real
-customer data).
+The logins, the API token and all the sample data are made up for local testing.
+Change them before putting this online.
+
+## About this repo
+
+This is a worked project based on a Tutedude course, and I am still studying it. It is coursework, not original research, and nothing here was submitted to the course.
