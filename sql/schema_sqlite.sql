@@ -1,4 +1,4 @@
--- E-commerce schema (SQLite dialect). Mirrors the brief's MySQL tables.
+-- E-commerce schema (SQLite dialect). Mirrors the MySQL tables.
 -- For MySQL: INTEGER PRIMARY KEY -> INT AUTO_INCREMENT PRIMARY KEY,
 -- TEXT timestamps -> DATETIME DEFAULT CURRENT_TIMESTAMP. Columns are the same.
 

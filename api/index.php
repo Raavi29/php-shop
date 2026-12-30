@@ -9,7 +9,7 @@
  *        body: {"user_id":3,"coupon":"WELCOME10","items":[{"product_id":1,"quantity":2}]}
  *
  * Token auth: write requests must send header  X-Api-Token: <token>  matching
- * the API_TOKEN env var (a stand-in for the brief's "token-based auth").
+ * the API_TOKEN env var (a stand-in for real token-based auth).
  */
 declare(strict_types=1);
 header('Content-Type: application/json');
