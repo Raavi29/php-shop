@@ -1,0 +1,10 @@
+# Python 3.12+. Exact versions, so a rerun gives the same numbers.
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+h5py==3.14.0            # reads the ASCAD trace files
+keras==3.16.0           # the profiling networks
+tensorflow-cpu==2.22.1  # Keras backend
+matplotlib==3.11.2      # the plots only
+requests==2.34.2        # fetches parts of the big trace files
+pytest==9.2.0
